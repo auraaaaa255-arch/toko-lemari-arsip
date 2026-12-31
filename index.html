@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cahaya Mustika | Lemari Arsip Kantor</title>
+<style>
+:root{--red:#001689;--dark:#20252b;--gray:#68717b;--light:#f6f7f8}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;color:var(--dark);line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{width:90%;max-width:1160px;margin:auto}
+header{background:white;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px #00000008}
+.navbar{height:80px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--red)}
+.nav-menu{display:flex;gap:30px;align-items:center;list-style:none}
+.nav-menu a{font-size:15px;font-weight:600}
+.nav-menu a:hover{color:var(--red)}
+.dropdown{position:relative}
+.dropdown-menu{display:none;position:absolute;top:28px;left:0;background:white;min-width:170px;padding:10px;border-radius:8px;box-shadow:0 5px 20px #0002}
+.dropdown:hover .dropdown-menu{display:block}
+.dropdown-menu a{display:block;padding:10px}
+.menu-toggle{display:none;font-size:25px;background:none;border:0}
+.hero{height:450px;position:relative;overflow:hidden;border-radius:12px;margin-top:40px;background:#333}
+.hero img{width:100%;height:100%;object-fit:cover;position:absolute}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000b,#0005,transparent)}
+.hero-content{position:relative;z-index:2;color:white;padding:100px 7%;max-width:680px}
+.hero-content h1{font-size:48px;line-height:1.15;margin:15px 0}
+.hero-content p{margin-bottom:25px;color:#eee}
+.subtitle{color:#d4a72c;font-size:13px;font-weight:bold;letter-spacing:2px}
+.btn{display:inline-block;padding:13px 25px;border-radius:5px;background:var(--red);color:white;font-weight:bold;transition:.3s}
+.btn:hover{background:#000f5e}
+.btn-outline{background:transparent;border:1px solid white;margin-left:10px}
+section{padding:75px 0}
+.section-heading{margin-bottom:35px}
+.section-heading small{color:var(--red);font-weight:bold;letter-spacing:2px}
+.section-heading h2{font-size:34px;margin-top:8px;line-height:1.3}
+.line{width:65px;height:3px;background:var(--red);margin-top:12px}
+.bg-light{background:var(--light)}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.intro img{width:100%;height:350px;object-fit:cover;border-radius:12px}
+.intro p{color:var(--gray);margin:15px 0}
+.brand-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:25px}
+.brand-card{border:1px solid #eee;border-radius:10px;overflow:hidden;background:white}
+.brand-card img{width:100%;height:260px;object-fit:cover}
+.brand-content{padding:25px}
+.brand-content p{color:var(--gray);margin:12px 0 20px}
+.feature-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:15px}
+.feature-card{padding:25px 18px;border:1px solid #eee;border-radius:10px;background:white}
+.feature-icon{font-size:30px;color:var(--red)}
+.feature-card h3{font-size:16px;margin:12px 0}
+.feature-card p{font-size:13px;color:var(--gray)}
+.article-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.article-card{border:1px solid #eee;border-radius:10px;overflow:hidden;background:white}
+.article-card img{width:100%;height:170px;object-fit:cover}
+.article-content{padding:18px}
+.article-content small{color:var(--red);font-weight:bold}
+.article-content h3{font-size:16px;margin:10px 0}
+.article-content a{color:var(--red);font-size:13px;font-weight:bold}
+.faq{max-width:850px;margin:auto}
+details{border-bottom:1px solid #ddd;padding:20px 5px}
+summary{font-weight:bold;cursor:pointer}
+details p{color:var(--gray);margin-top:12px}
+.cta{background:var(--dark);color:white;border-radius:12px;padding:55px;display:flex;justify-content:space-between;align-items:center;gap:30px}
+.cta p{color:#ccc;margin-top:10px}
+footer{background:#171c21;color:white;padding:55px 0 20px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:35px}
+footer p,footer a{color:#b8c0c8;font-size:14px;margin-top:12px}
+footer h3{margin-bottom:15px}
+.copyright{border-top:1px solid #444;padding-top:20px;margin-top:40px;font-size:13px;color:#aaa}
+.page-title{background:var(--light);padding:65px 0}
+.page-title h1{font-size:40px}
+.empty-page{min-height:450px;display:flex;align-items:center;justify-content:center;text-align:center}
+.empty-page p{color:var(--gray);margin:15px 0}
+.whatsapp{position:fixed;right:25px;bottom:25px;width:55px;height:55px;border-radius:50%;background:#20c968;color:white;display:flex;align-items:center;justify-content:center;font-size:25px;z-index:200}
+@media(max-width:900px){
+.feature-grid{grid-template-columns:repeat(2,1fr)}
+.article-grid{grid-template-columns:repeat(2,1fr)}
+.footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+.menu-toggle{display:block}
+.nav-menu{display:none;position:absolute;top:80px;left:0;width:100%;background:white;padding:25px;flex-direction:column;align-items:flex-start}
+.nav-menu.show{display:flex}
+.dropdown-menu{position:static;box-shadow:none;padding-left:15px}
+.hero{height:500px}
+.hero-content{padding:90px 7%}
+.hero-content h1{font-size:36px}
+.intro{grid-template-columns:1fr}
+.brand-grid{grid-template-columns:1fr}
+.cta{display:block;padding:35px}
+.cta .btn{margin-top:20px}
+}
+@media(max-width:480px){
+.feature-grid,.article-grid,.footer-grid{grid-template-columns:1fr}
+.hero-content h1{font-size:32px}
+.btn-outline{margin:12px 0 0}
+}
+
+/* Tampilan baru yang lebih luwes */
+body{font-family:'Plus Jakarta Sans',Arial,sans-serif;overflow-x:hidden}
+:root{--light:#f4f6fc}
+header{background:#fffffff2;backdrop-filter:blur(10px);box-shadow:0 6px 24px #0000000d}
+.dropdown-menu{top:100%;border-radius:16px}
+.dropdown:focus-within .dropdown-menu{display:block}
+.btn{border-radius:99px;transition:background .25s,transform .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-outline{border-color:#fff}
+.hero{height:min(560px,75vh);min-height:440px;margin:0;padding:0;border-radius:0 0 48px 48px}
+.hero .slide{opacity:0;transition:opacity 1s}
+.hero .slide.active{opacity:1}
+.hero-content{max-width:1160px;width:90%;margin:auto;padding:0;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.hero-content h1{max-width:620px;font-size:clamp(32px,5vw,52px)}
+.hero-content p{max-width:520px}
+.dots{position:absolute;z-index:3;bottom:28px;left:0;right:0;display:flex;gap:8px;justify-content:center}
+.dots button{width:10px;height:10px;border:0;border-radius:99px;background:#fff8;cursor:pointer;transition:width .3s}
+.dots button.active{width:34px;background:#fff}
+.section-heading{text-align:center}
+.section-heading small,.line,.hero .subtitle,.cta .subtitle,.article-content small{display:none}
+.section-heading h2{font-size:clamp(25px,3.5vw,34px)}
+.intro .section-heading{text-align:left}
+.intro img{height:420px;border-radius:120px 24px 120px 24px}
+.brand-card{position:relative;border:0;border-radius:32px;height:400px;color:#fff}
+.brand-card img{height:100%;position:absolute;transition:transform .6s}
+.brand-card:hover img{transform:scale(1.05)}
+.brand-content{position:absolute;bottom:0;left:0;right:0;padding:80px 30px 30px;background:linear-gradient(transparent,#000d)}
+.brand-content h3{font-size:28px}
+.brand-content p{color:#eee}
+.feature-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:36px}
+.feature-card{width:300px;border:0;text-align:center;background:none;padding:0}
+.feature-icon{width:76px;height:76px;margin:auto;display:grid;place-items:center;background:var(--light);border-radius:42% 58% 55% 45%}
+.article-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:22px;padding-bottom:16px}
+.article-card{flex:0 0 min(300px,82%);scroll-snap-align:start;border:0;border-radius:24px}
+.article-card img{height:200px}
+details{border:0;background:var(--light);border-radius:20px;padding:18px 24px;margin-bottom:12px}
+.cta{border-radius:36px;background:linear-gradient(100deg,#001689ee,#001689bb),url("https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=80") center/cover}
+.cta p{color:#fff}
+.cta .btn{background:#fff;color:var(--red);white-space:nowrap}
+footer{border-radius:48px 48px 0 0}
+.page-title{border-radius:0 0 48px 48px;text-align:center}
+@media(max-width:700px){
+.hero{height:540px;border-radius:0 0 30px 30px}
+.intro img{height:280px;border-radius:70px 20px 70px 20px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px}
+.hero-actions .btn{margin:0;min-width:180px;text-align:center;border:1px solid var(--red)}
+.hero-actions .btn-outline{border-color:#fff}
+.hero-actions .btn-outline:hover{background:#fff;color:var(--dark)}
+@media(max-width:420px){.hero-actions{flex-direction:column;width:100%}}
+
+/* Logo, footer, CTA, tombol, responsive */
+img{max-width:100%}
+.logo img{display:block;height:52px;width:auto}
+footer{background:#fff;color:var(--dark);border-radius:0;border-top:1px solid #e6e8ef}
+footer p,footer a{color:var(--gray)}
+footer h3{color:#001689}
+.footer-logo{width:190px}
+.copyright{border-color:#e6e8ef;color:var(--gray)}
+.hero-actions{align-items:center}
+.hero-actions .btn{display:inline-flex;align-items:center;justify-content:center;width:200px;height:52px;padding:0}
+.cta{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding:56px 24px;background:var(--dark)}
+.cta h2{max-width:620px;line-height:1.3}
+.cta p{margin:0;max-width:520px;color:#d5d9de}
+.cta .hero-actions{justify-content:center}
+.cta .btn{margin:0;background:var(--red);color:#fff}
+.cta .btn-outline{background:transparent}
+.cta .btn-outline:hover{background:#fff;color:var(--dark)}
+section[id],.post{scroll-margin-top:90px}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:24px;align-items:start}
+.post{border:1px solid #eee;border-radius:24px;overflow:hidden}
+.post img{display:block;width:100%;height:200px;object-fit:cover}
+.post details{background:none;padding:0;margin:0}
+.post summary{color:var(--red)}
+.hero{height:auto;min-height:min(560px,75vh)}
+.hero-content{height:auto;min-height:min(560px,75vh);padding:56px 0 72px}
+.feature-card{width:min(300px,100%)}
+@media(max-width:700px){
+.logo img{height:40px}
+.hero,.hero-content{min-height:520px}
+section{padding:52px 0}
+.cta{padding:40px 20px}
+}
+@media(max-width:480px){
+.hero-actions{flex-direction:column;width:100%}
+.hero-actions .btn{width:100%;max-width:280px}
+.cta .hero-actions{align-items:center}
+.footer-grid{text-align:center}
+.footer-logo{margin:auto;display:block}
+}
+.feature-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
+.feature-card{width:auto}
+@media(max-width:900px){.feature-grid{grid-template-columns:repeat(6,1fr)}.feature-card{grid-column:span 2}.feature-card:nth-child(4){grid-column:2/span 2}}
+@media(max-width:600px){.feature-grid{grid-template-columns:1fr}.feature-card,.feature-card:nth-child(4){grid-column:auto}}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:stretch}
+.why-photo{width:100%;height:100%;min-height:420px;object-fit:cover;border-radius:28px}
+.why .feature-grid{display:flex;flex-direction:column;flex-wrap:nowrap;gap:14px}
+.why .feature-card{width:auto;display:grid;grid-template-columns:56px 1fr;column-gap:18px;align-content:center;text-align:left;padding:16px 20px;border:1px solid #eee;border-radius:20px}
+.why .feature-icon{grid-row:span 2;width:56px;height:56px;margin:0;align-self:center}
+.why .feature-card h3{margin:0 0 4px}
+.why .feature-card p{margin:0}
+@media(max-width:900px){.why{grid-template-columns:1fr;gap:24px}.why-photo{height:280px;min-height:0}}
+@media(max-width:480px){.why .feature-card{grid-template-columns:44px 1fr;column-gap:14px;padding:14px}.why .feature-icon{width:44px;height:44px}}
+.cta{display:grid;grid-template-columns:1.1fr 1fr;gap:0;padding:0;overflow:hidden;text-align:left;background:#001689;color:#fff}
+.cta-text{padding:52px 48px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px}
+.cta h2{margin:0}
+.cta>img{width:100%;height:100%;min-height:340px;object-fit:cover}
+.cta .hero-actions{justify-content:flex-start}
+.cta .btn{background:#fff;color:#001689;border-color:#fff}
+.cta .btn-outline{background:transparent;color:#fff}
+.cta .btn-outline:hover{background:#fff;color:#001689}
+@media(max-width:800px){.cta{grid-template-columns:1fr;text-align:center}.cta-text{padding:36px 20px;align-items:center}.cta>img{height:220px;min-height:0}.cta .hero-actions{justify-content:center}}
+.cta-section{padding:0 0 64px}
+.cta-band>img{display:block;width:100%;height:420px;object-fit:cover}
+.cta-card{position:relative;width:min(1000px,90%);margin:-100px auto 0;background:#fff;border-top:6px solid #001689;border-radius:8px;box-shadow:0 20px 50px #00000022;padding:36px 44px;display:flex;align-items:center;justify-content:space-between;gap:36px}
+.cta-card h2{margin:0 0 10px;color:#001689;font-size:clamp(22px,2.6vw,30px);line-height:1.3}
+.cta-card p{margin:0;color:var(--gray)}
+.cta-links{display:flex;flex-direction:column;align-items:center;gap:14px;flex-shrink:0}
+.cta-links .btn{margin:0;width:210px;text-align:center;background:#001689;color:#fff;border-radius:8px}
+.cta-text-link{color:#001689;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:800px){.cta-band>img{height:240px}.cta-card{flex-direction:column;text-align:center;padding:28px 20px;margin-top:-50px;gap:22px}}
+.cta-glow{padding:110px 0;text-align:center;color:#fff;background:radial-gradient(circle at 6% 8%,#0f3f73 0,transparent 24%),radial-gradient(circle at 94% 98%,#20304a 0,transparent 20%),#0b1e3a}
+.cta-glow .cta-label{display:block;font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#93b7e8;margin-bottom:22px}
+.cta-glow h2{max-width:780px;margin:0 auto 22px;font-size:clamp(28px,4vw,50px);font-weight:800;line-height:1.2;text-wrap:balance}
+.cta-glow p{max-width:800px;margin:0 auto 46px;font-size:clamp(16px,1.6vw,19px);line-height:1.8;color:#cbd5e1}
+.cta-glow .btn{display:inline-block;margin:0;padding:20px 40px;background:#fff;color:#0b1e3a;border-radius:8px;box-shadow:0 8px 24px #0004}
+.cta-glow+footer,main:has(.cta-glow)+footer{margin-top:0}
+@media(max-width:600px){.cta-glow{padding:64px 0}.cta-glow p{margin-bottom:30px}.cta-glow .btn{display:block;padding:16px 12px}}
+/* Tema biru dan emas */
+:root{--red:#001689;--gold:#d4a72c;--dark:#0b1a4a;--light:#f4f6fc}
+.logo span,.section-heading h2,.article-content h3{color:#001689}
+.nav-menu a:hover,.dropdown-menu a:hover{color:#9a7410}
+.section-heading h2::after{content:"";display:block;width:64px;height:4px;margin:14px auto 0;border-radius:4px;background:var(--gold)}
+.intro .section-heading h2::after{margin-left:0}
+.btn,.cta-glow .btn{background:var(--gold);border-color:var(--gold);color:#0b1a4a}
+.btn:hover,.cta-glow .btn:hover{background:#e6bd4a;color:#0b1a4a}
+.hero-actions .btn{border-color:var(--gold)}
+.hero-actions .btn-outline{background:transparent;border-color:#fff;color:#fff}
+.hero-actions .btn-outline:hover{background:#fff;color:#001689}
+.dots button.active{background:var(--gold)}
+.feature-icon{background:#001689;color:var(--gold)}
+.why .feature-card:hover{border-color:var(--gold)}
+.cta-glow{background:radial-gradient(circle at 6% 8%,#1c3fc0 0,transparent 26%),radial-gradient(circle at 94% 98%,#d4a72c33 0,transparent 22%),#0a1550}
+.cta-glow .cta-label{color:var(--gold)}
+header{border-bottom:3px solid var(--gold)}
+footer{border-top:3px solid var(--gold)}
+/* Katalog produk */
+.chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.chips a{padding:10px 20px;border:1px solid var(--gold);border-radius:99px;color:#001689;font-weight:700}
+.cat-title{margin:44px 0 20px;color:#001689;scroll-margin-top:120px}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.product{display:flex;flex-direction:column;gap:10px;padding:18px;background:#fff;border-radius:36px 14px;box-shadow:0 12px 32px #0b1a4a17;text-align:center}
+.product img{width:100%;aspect-ratio:1;object-fit:contain}
+.product h3{font-size:17px;color:#0b1a4a}
+.product p{font-size:13px;color:var(--gray)}
+.product strong{margin-top:auto;color:#001689;font-size:18px}
+.product .btn{margin:0;text-align:center}
+@media(max-width:520px){.products{grid-template-columns:repeat(2,1fr);gap:12px}.product{padding:10px;border-radius:24px 10px}.product h3{font-size:14px}.product p{font-size:11px}.product strong{font-size:14px}.product .btn{padding:10px 6px;font-size:12px}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+<div class="container navbar">
+<a href="?page=home" class="logo"><img src="img/logo-navbar.jpg" alt="Cahaya Mustika"></a>
+<button class="menu-toggle" onclick="toggleMenu()">☰</button>
+<ul class="nav-menu" id="navMenu">
+<li><a href="?page=home">Beranda</a></li>
+<li class="dropdown">
+<a href="#">Produk ▾</a>
+<div class="dropdown-menu">
+<a href="?page=vivorti">Vivorti</a>
+<a href="?page=zeco">Zeco</a>
+</div>
+</li>
+<li><a href="?page=artikel">Artikel</a></li>
+<li><a href="?page=kontak">Kontak</a></li>
+</ul>
+</div>
+</header>
+
+<main id="mainContent">
+<section class="hero">
+<img class="slide active" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=80" alt="Interior kantor 1">
+<img class="slide" src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1800&q=80" alt="Interior kantor 2">
+<img class="slide" src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1800&q=80" alt="Interior kantor 3">
+
+<div class="hero-content">
+<div class="subtitle">SOLUSI PENYIMPANAN KANTOR</div>
+<h1>Ruang Kerja Rapi, Dokumen Lebih Terorganisir.</h1>
+<p>Temukan solusi lemari arsip untuk membantu penyimpanan dokumen kantor menjadi lebih tertata, aman, dan efisien.</p>
+<div class="hero-actions">
+<a href="?page=kontak" class="btn">Hubungi Kami</a>
+<a href="#produk" class="btn btn-outline">Jelajahi Produk</a>
+</div>
+</div>
+<div class="dots"></div>
+</section>
+
+<section id="pengenalan">
+<div class="container intro">
+<div>
+<div class="section-heading">
+<small>TENTANG PRODUK</small>
+<h2>Mengenal Lemari Arsip untuk Kebutuhan Kantor</h2>
+<div class="line"></div>
+</div>
+<p>Lemari arsip merupakan perlengkapan kantor yang membantu menyimpan, mengelompokkan, dan menjaga dokumen agar lebih mudah ditemukan.</p>
+<p>Dengan sistem penyimpanan yang tepat, ruang kerja dapat terlihat lebih rapi dan aktivitas administrasi menjadi lebih terorganisir.</p>
+<a href="?page=kontak" class="btn">Konsultasi Sekarang</a>
+</div>
+<img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=85" alt="Interior ruang kantor">
+</div>
+</section>
+
+<section class="bg-light" id="produk">
+<div class="container">
+<div class="section-heading">
+<small>KOLEKSI PRODUK</small>
+<h2>Lemari Arsip Zeco dan Vivorti</h2>
+<div class="line"></div>
+</div>
+<div class="brand-grid">
+<div class="brand-card">
+<img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85" alt="Interior modern">
+<div class="brand-content">
+<h3>Vivorti</h3>
+<p>Temukan koleksi lemari arsip Vivorti untuk melengkapi kebutuhan penyimpanan dan penataan ruang kerja.</p>
+<a href="?page=vivorti" class="btn">Lihat Vivorti</a>
+</div>
+</div>
+<div class="brand-card">
+<img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85" alt="Kantor modern">
+<div class="brand-content">
+<h3>Zeco</h3>
+<p>Jelajahi pilihan produk Zeco untuk kebutuhan penyimpanan dokumen dan perlengkapan kantor.</p>
+<a href="?page=zeco" class="btn">Lihat Zeco</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="section-heading">
+<small>KEUNGGULAN PRODUK</small>
+<h2>Kualitas yang Bisa Anda Andalkan</h2>
+<div class="line"></div>
+</div>
+<div class="why">
+<img class="why-photo" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80" alt="Ruang kerja yang tertata" loading="lazy">
+<div class="feature-grid">
+<div class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8-4.3-4.1 5.9-.8z"/></svg></div><h3>Material Berkualitas</h3><p>Material dipilih untuk menunjang kebutuhan penyimpanan kantor.</p></div>
+<div class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3l9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8"/></svg></div><h3>Konstruksi Kokoh</h3><p>Struktur dirancang untuk penggunaan sehari-hari.</p></div>
+<div class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 3h16v18H4zM4 9h16M4 15h16M10 6h4M10 12h4M10 18h4"/></svg></div><h3>Kapasitas Optimal</h3><p>Membantu menata dokumen berdasarkan kebutuhan ruang.</p></div>
+<div class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4h18v7H3zM3 11h7v9H3zM10 11h11v9H10z"/></svg></div><h3>Desain Fungsional</h3><p>Mendukung ruang kerja yang lebih rapi dan nyaman.</p></div>
+<div class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7a4 4 0 018 0v4M12 15v2"/></svg></div><h3>Keamanan Dokumen</h3><p>Mendukung penyimpanan dokumen lebih terorganisir.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="bg-light">
+<div class="container">
+<div class="section-heading">
+<small>INFORMASI</small>
+<h2>Artikel dan Informasi</h2>
+<div class="line"></div>
+</div>
+<div class="article-grid">
+<div class="article-card">
+<img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=600&q=80" alt="Kantor">
+<div class="article-content"><small>TIPS KANTOR</small><h3>Tips Memilih Lemari Arsip yang Tepat</h3><a href="?page=artikel#a1">Baca selengkapnya</a></div>
+</div>
+<div class="article-card">
+<img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80" alt="Ruang kerja">
+<div class="article-content"><small>MATERIAL</small><h3>Mengenal Material Lemari Arsip</h3><a href="?page=artikel#a2">Baca selengkapnya</a></div>
+</div>
+<div class="article-card">
+<img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=600&q=80" alt="Interior kantor">
+<div class="article-content"><small>ORGANISASI</small><h3>Cara Menata Dokumen Kantor</h3><a href="?page=artikel#a3">Baca selengkapnya</a></div>
+</div>
+<div class="article-card">
+<img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=600&q=80" alt="Kantor modern">
+<div class="article-content"><small>INFORMASI</small><h3>Manfaat Lemari Arsip untuk Kantor</h3><a href="?page=artikel#a4">Baca selengkapnya</a></div>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="section-heading" style="text-align:center">
+<small>FAQ</small>
+<h2>Pertanyaan yang Sering Diajukan</h2>
+<div class="line" style="margin:15px auto"></div>
+</div>
+<div class="faq">
+<details><summary>Apa pengertian dan fungsi lemari arsip?</summary><p>Lemari arsip merupakan tempat penyimpanan dokumen agar lebih tertata, aman, dan mudah ditemukan.</p></details>
+<details><summary>Material apa yang digunakan untuk lemari arsip?</summary><p>Material dapat berbeda sesuai tipe dan model produk yang tersedia.</p></details>
+<details><summary>Berapa ukuran lemari arsip?</summary><p>Ukuran lemari arsip mengikuti model dan tipe produk.</p></details>
+<details><summary>Bagaimana memilih lemari arsip sesuai kebutuhan?</summary><p>Pertimbangkan kapasitas dokumen, ukuran ruangan, material, dan sistem keamanan.</p></details>
+<details><summary>Bagaimana mengetahui ukuran dan kapasitas?</summary><p>Silakan hubungi tim kami untuk informasi ukuran dan kapasitas produk.</p></details>
+</div>
+</div>
+</section>
+
+<section class="cta-glow">
+<div class="container">
+<span class="cta-label">Siap menata ruang kerja Anda?</span>
+<h2>Temukan Lemari Arsip yang Tepat untuk Kantor Anda</h2>
+<p>Dapatkan rekomendasi lemari arsip yang sesuai dengan kebutuhan kantor, sekolah, perusahaan, dan instansi Anda.</p>
+<a href="?page=kontak" class="btn">Konsultasikan Kebutuhan Anda →</a>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div>
+<img class="footer-logo" src="img/logo-footer.jpg" alt="Cahaya Mustika Office Equipment Center">
+<p>Solusi kebutuhan lemari arsip dan penyimpanan dokumen untuk ruang kerja yang lebih terorganisir.</p>
+</div>
+<div>
+<h3>Navigasi</h3>
+<p><a href="?page=home">Beranda</a></p>
+<p><a href="?page=artikel">Artikel</a></p>
+<p><a href="?page=kontak">Kontak</a></p>
+</div>
+<div>
+<h3>Produk</h3>
+<p><a href="?page=vivorti">Vivorti</a></p>
+<p><a href="?page=zeco">Zeco</a></p>
+</div>
+<div>
+<h3>Kontak Kami</h3>
+<p>Alamat: [Alamat Perusahaan]</p>
+<p>Telepon: [Nomor Telepon]</p>
+<p>Email: [Email Perusahaan]</p>
+</div>
+</div>
+<div class="copyright">© 2026 Cahaya Mustika. All Rights Reserved.</div>
+</div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/6280000000000" target="_blank" aria-label="WhatsApp">☏</a>
+
+<script>
+function toggleMenu(){
+    document.getElementById("navMenu").classList.toggle("show");
+}
+
+const params = new URLSearchParams(window.location.search);
+const page = params.get("page") || "home";
+
+const pages = {
+    vivorti:{
+        title:"Produk Vivorti",
+        description:"Halaman informasi produk lemari arsip Vivorti sedang disiapkan."
+    },
+    zeco:{
+        title:"Produk Zeco",
+        description:"Halaman informasi produk lemari arsip Zeco sedang disiapkan."
+    },
+    artikel:{
+        title:"Artikel dan Informasi",
+        description:"Halaman artikel dan informasi lemari arsip sedang disiapkan."
+    },
+    kontak:{
+        title:"Kontak Kami",
+        description:"Informasi alamat, nomor telepon, email, dan layanan konsultasi akan ditampilkan di sini."
+    }
+};
+
+const katalog={"vivorti": [["Lemari Besi", [["VT-SL01", "https://vivorti.com/wp-content/uploads/2026/11/1-1.webp", "3.300.000", "Dimensi T.1850 × L.900 × D.400 · plat 0,5 mm · 4 rak atur"], ["VT-SW01", "https://vivorti.com/wp-content/uploads/2026/11/1.webp", "3.050.000", "Dimensi T.1850 × L.900 × D.400 · plat 0,5 mm · 4 rak atur · kunci swing handle"]]], ["Lemari Pintu Kaca", [["VT-SL02G", "https://vivorti.com/wp-content/uploads/2026/11/1-2.webp", "3.450.000", "Dimensi T.1850 × L.900 × D.400 · 4 rak atur · kaca tempered"], ["VT-SLCB", "https://vivorti.com/wp-content/uploads/2026/11/1-4.webp", "3.008.000", "Dimensi T.1850 × L.900 × D.400 · plat 0,6 mm · 3 rak atur · kaca tempered"], ["VT-SWCB", "https://vivorti.com/wp-content/uploads/2026/11/1-5.webp", "3.050.000", "Dimensi T.1850 × L.900 × D.400 · plat 0,6 mm · 3 rak atur · kaca tempered"]]]], "zeco": [["Lemari Pintu Geser Kaca", [["Zeco Z-301-T5", "https://www.zecofurniture.com/wp-content/uploads/2022/08/Zeco-Sliding-Door-Glass-Cupboard-Z-301-T5-253x253.jpg", "5.433.445", ""], ["Zeco Z-301-T6", "https://www.zecofurniture.com/wp-content/uploads/2022/08/Zeco-Sliding-Door-Glass-Cupboard-Z-301-T6-253x253.jpg", "5.722.950", ""], ["Zeco Z-301-T7", "https://www.zecofurniture.com/wp-content/uploads/2022/08/Zeco-Sliding-Door-Glass-Cupboard-Z-301-T7-253x253.jpg", "5.952.529", ""], ["Zeco Z-302-T5", "https://www.zecofurniture.com/wp-content/uploads/2022/08/Zeco-Sliding-Door-Glass-Cupboard-Z-302-T5-253x253.jpg", "3.852.524", ""], ["Zeco Z-302-T6", "https://www.zecofurniture.com/wp-content/uploads/2022/08/Zeco-Sliding-Door-Glass-Cupboard-Z-302-T6-253x253.jpg", "4.004.499", ""], ["Zeco Z-302-T7", "https://www.zecofurniture.com/wp-content/uploads/2022/08/Zeco-Sliding-Door-Glass-Cupboard-Z-302-T7-253x253.jpg", "4.126.940", ""]]], ["Lemari Besi Pintu Geser", [["Zeco Z-403-T5", "https://www.zecofurniture.com/wp-content/uploads/2022/08/Zeco-Sliding-Door-Steel-Cupboard-Z-403-T5-253x253.jpg", "4.960.718", ""], ["Zeco Z-403-T6", "https://www.zecofurniture.com/wp-content/uploads/2022/08/Zeco-Sliding-Door-Steel-Cupboard-Z-403-T6-253x253.jpg", "5.250.223", ""], ["Zeco Z-403-T7", "https://www.zecofurniture.com/wp-content/uploads/2022/08/Zeco-Sliding-Door-Steel-Cupboard-Z-403-T7-253x253.jpg", "5.479.802", ""], ["Zeco Z-404-T5", "https://www.zecofurniture.com/wp-content/uploads/2022/08/Zeco-Sliding-Door-Steel-Cupboard-Z-404-T5-253x253.jpg", "3.558.550", ""], ["Zeco Z-404-T6", "https://www.zecofurniture.com/wp-content/uploads/2022/08/Zeco-Sliding-Door-Steel-Cupboard-Z-404-T6-253x253.jpg", "3.710.525", ""], ["Zeco Z-404-T7", "https://www.zecofurniture.com/wp-content/uploads/2022/08/Zeco-Sliding-Door-Steel-Cupboard-Z-404-T7-253x253.jpg", "3.832.967", ""]]], ["Lemari Besi", [["Zeco Z-201-T5", "https://www.zecofurniture.com/wp-content/uploads/2022/08/Zeco-Steel-Cupboard-Z-201-T5-253x253.jpg", "4.552.311", ""], ["Zeco Z-201-T6", "https://www.zecofurniture.com/wp-content/uploads/2022/08/Zeco-Steel-Cupboard-Z-201-T6-253x253.jpg", "4.836.659", ""], ["Zeco Z-201-T7", "https://www.zecofurniture.com/wp-content/uploads/2022/08/Zeco-Steel-Cupboard-Z-201-T7-253x253.jpg", "5.094.086", ""], ["Zeco Z-402-T5", "https://www.zecofurniture.com/wp-content/uploads/2022/08/Zeco-Steel-Cupboard-Z-402-T5-253x253.jpg", "3.332.024", ""], ["Zeco Z-402-T6", "https://www.zecofurniture.com/wp-content/uploads/2022/08/Zeco-Steel-Cupboard-Z-402-T6-253x253.jpg", "3.483.426", ""], ["Zeco Z-402-T7", "https://www.zecofurniture.com/wp-content/uploads/2022/08/Zeco-Steel-Cupboard-Z-402-T7-253x253.jpg", "3.818.740", ""]]]]};
+if(katalog[page]){
+    const nama=page==="vivorti"?"Vivorti":"Zeco";
+    const chips=katalog[page].map((k,i)=>`<a href="#k${i}">${k[0]}</a>`).join('');
+    const isi=katalog[page].map((k,i)=>`<h2 class="cat-title" id="k${i}">${k[0]}</h2><div class="products">${k[1].map(p=>`<article class="product"><img src="${p[1]}" alt="${p[0]}" loading="lazy"><h3>${p[0]}</h3>${p[3]?`<p>${p[3]}</p>`:''}<strong>Rp${p[2]}</strong><a href="?page=kontak" class="btn">Tanya Produk</a></article>`).join('')}</div>`).join('');
+    document.getElementById("mainContent").innerHTML=`<div class="page-title"><div class="container"><h1>Lemari Arsip ${nama}</h1></div></div><section><div class="container"><div class="chips">${chips}</div>${isi}</div></section>`;
+    if(location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+} else if(page === "artikel"){
+    document.getElementById("mainContent").innerHTML = `<div class="page-title"><div class="container"><h1>Artikel dan Informasi</h1></div></div><section><div class="container posts"><article class="post" id="a1"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy"><div class="article-content"><h3>Tips Memilih Lemari Arsip yang Tepat</h3><details><summary>Baca selengkapnya</summary><p>Hitung dulu jumlah dokumen yang disimpan dan perkirakan pertambahannya. Ukur ruang yang tersedia, termasuk ruang untuk membuka pintu atau menarik laci, lalu pilih model dengan kunci bila dokumennya bersifat penting.</p></details></div></article><article class="post" id="a2"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy"><div class="article-content"><h3>Mengenal Material Lemari Arsip</h3><details><summary>Baca selengkapnya</summary><p>Besi atau baja umumnya kokoh dan tahan rayap, sehingga cocok untuk pemakaian berat. Kayu olahan memberi tampilan hangat, tetapi perlu dijauhkan dari tempat lembap.</p></details></div></article><article class="post" id="a3"><img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy"><div class="article-content"><h3>Cara Menata Dokumen Kantor</h3><details><summary>Baca selengkapnya</summary><p>Kelompokkan dokumen berdasarkan jenis, tahun, atau divisi. Beri label yang seragam dan letakkan berkas yang sering dipakai pada bagian yang paling mudah dijangkau.</p></details></div></article><article class="post" id="a4"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy"><div class="article-content"><h3>Manfaat Lemari Arsip untuk Kantor</h3><details><summary>Baca selengkapnya</summary><p>Lemari arsip membuat berkas lebih cepat ditemukan, meja kerja lebih lega, dan dokumen lebih terlindung dari debu maupun akses yang tidak berkepentingan.</p></details></div></article><article class="post" id="a5"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy"><div class="article-content"><h3>Merawat Lemari Arsip agar Awet</h3><details><summary>Baca selengkapnya</summary><p>Bersihkan permukaan dengan kain lembut yang sedikit lembap lalu keringkan. Hindari beban berlebih dan periksa rel laci serta engsel secara berkala.</p></details></div></article><article class="post" id="a6"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy"><div class="article-content"><h3>Filing Cabinet atau Lemari Pintu?</h3><details><summary>Baca selengkapnya</summary><p>Filing cabinet berlaci praktis untuk map gantung yang sering diakses. Lemari berpintu dengan rak lebih sesuai untuk ordner dan dokumen dalam jumlah besar.</p></details></div></article></div></section>`;
+    const target=document.getElementById(location.hash.slice(1));
+    if(target){target.querySelector('details').open=true;target.scrollIntoView();}
+} else if(page !== "home" && pages[page]){
+    const selectedPage = pages[page];
+
+    document.getElementById("mainContent").innerHTML = `
+        <div class="page-title">
+            <div class="container">
+                <small style="color:#001689;font-weight:bold">
+                    CAHAYA MUSTIKA / ${selectedPage.title}
+                </small>
+                <h1>${selectedPage.title}</h1>
+            </div>
+        </div>
+        <div class="container">
+            <div class="empty-page">
+                <div>
+                    <h2>${selectedPage.title}</h2>
+                    <p>${selectedPage.description}</p>
+                    <a href="?page=home" class="btn">Kembali ke Beranda</a>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+if(page==="home" && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+
+const slides=document.querySelectorAll('.slide'), dots=document.querySelector('.dots');
+if(dots && slides.length){
+    let now=0, timer;
+    const show=n=>{now=n;slides.forEach((el,i)=>el.classList.toggle('active',i===n));[...dots.children].forEach((el,i)=>el.classList.toggle('active',i===n));};
+    const play=()=>{clearInterval(timer);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>show((now+1)%slides.length),5000);};
+    slides.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Gambar '+(i+1));b.onclick=()=>{show(i);play();};dots.appendChild(b);});
+    show(0);play();
+}
+</script>
+
+</body>
+</html>
