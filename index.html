@@ -259,6 +259,9 @@ footer{border-top:3px solid var(--gold)}
 .product strong{margin-top:auto;color:#001689;font-size:18px}
 .product .btn{margin:0;text-align:center}
 @media(max-width:520px){.products{grid-template-columns:repeat(2,1fr);gap:12px}.product{padding:10px;border-radius:24px 10px}.product h3{font-size:14px}.product p{font-size:11px}.product strong{font-size:14px}.product .btn{padding:10px 6px;font-size:12px}}
+.porto-note{text-align:center;color:var(--gray);margin-bottom:28px}
+.porto{grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr))}
+.porto img{height:280px}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
@@ -277,6 +280,7 @@ footer{border-top:3px solid var(--gold)}
 <a href="?page=zeco">Zeco</a>
 </div>
 </li>
+<li><a href="?page=portofolio">Portofolio</a></li>
 <li><a href="?page=artikel">Artikel</a></li>
 <li><a href="?page=kontak">Kontak</a></li>
 </ul>
@@ -430,6 +434,7 @@ footer{border-top:3px solid var(--gold)}
 <div>
 <h3>Navigasi</h3>
 <p><a href="?page=home">Beranda</a></p>
+<p><a href="?page=portofolio">Portofolio</a></p>
 <p><a href="?page=artikel">Artikel</a></p>
 <p><a href="?page=kontak">Kontak</a></p>
 </div>
@@ -468,6 +473,10 @@ const pages = {
         title:"Produk Zeco",
         description:"Halaman informasi produk lemari arsip Zeco sedang disiapkan."
     },
+    portofolio:{
+        title:"Portofolio",
+        description:"Halaman portofolio proyek dan dokumentasi produk sedang disiapkan."
+    },
     artikel:{
         title:"Artikel dan Informasi",
         description:"Halaman artikel dan informasi lemari arsip sedang disiapkan."
@@ -485,6 +494,8 @@ if(katalog[page]){
     const isi=katalog[page].map((k,i)=>`<h2 class="cat-title" id="k${i}">${k[0]}</h2><div class="products">${k[1].map(p=>`<article class="product"><img src="${p[1]}" alt="${p[0]}" loading="lazy"><h3>${p[0]}</h3>${p[3]?`<p>${p[3]}</p>`:''}<strong>Rp${p[2]}</strong><a href="?page=kontak" class="btn">Tanya Produk</a></article>`).join('')}</div>`).join('');
     document.getElementById("mainContent").innerHTML=`<div class="page-title"><div class="container"><h1>Lemari Arsip ${nama}</h1></div></div><section><div class="container"><div class="chips">${chips}</div>${isi}</div></section>`;
     if(location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+} else if(page === "portofolio"){
+    document.getElementById("mainContent").innerHTML="<div class=\"page-title\"><div class=\"container\"><h1>Portofolio Penataan Arsip</h1></div></div><section><div class=\"container\"><p class=\"porto-note\">Inspirasi penataan untuk berbagai ruang kerja. Foto bersifat ilustrasi.</p><div class=\"posts porto\"><article class=\"post\"><img src=\"https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=80\" alt=\"Ruang Arsip Kantor\" loading=\"lazy\"><div class=\"article-content\"><h3>Ruang Arsip Kantor</h3><p>Lemari besi berderet di satu sisi ruangan membuat berkas tiap divisi mudah dipisahkan dan diberi label, sementara jalur jalan tetap lega.</p></div></article><article class=\"post\"><img src=\"https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80\" alt=\"Area Administrasi\" loading=\"lazy\"><div class=\"article-content\"><h3>Area Administrasi</h3><p>Lemari di dekat meja kerja cocok untuk dokumen yang sering dibuka, sehingga staf tidak perlu bolak-balik ke ruang arsip.</p></div></article><article class=\"post\"><img src=\"https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=800&q=80\" alt=\"Ruang Pimpinan\" loading=\"lazy\"><div class=\"article-content\"><h3>Ruang Pimpinan</h3><p>Lemari pintu kaca menampilkan ordner dan buku dengan rapi, sekaligus melindunginya dari debu.</p></div></article><article class=\"post\"><img src=\"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80\" alt=\"Ruang Tamu Kantor\" loading=\"lazy\"><div class=\"article-content\"><h3>Ruang Tamu Kantor</h3><p>Lemari rendah dapat menyimpan katalog dan berkas pendukung tanpa membuat ruangan terasa penuh.</p></div></article></div></div></section>";
 } else if(page === "artikel"){
     document.getElementById("mainContent").innerHTML = `<div class="page-title"><div class="container"><h1>Artikel dan Informasi</h1></div></div><section><div class="container posts"><article class="post" id="a1"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy"><div class="article-content"><h3>Tips Memilih Lemari Arsip yang Tepat</h3><details><summary>Baca selengkapnya</summary><p>Hitung dulu jumlah dokumen yang disimpan dan perkirakan pertambahannya. Ukur ruang yang tersedia, termasuk ruang untuk membuka pintu atau menarik laci, lalu pilih model dengan kunci bila dokumennya bersifat penting.</p></details></div></article><article class="post" id="a2"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy"><div class="article-content"><h3>Mengenal Material Lemari Arsip</h3><details><summary>Baca selengkapnya</summary><p>Besi atau baja umumnya kokoh dan tahan rayap, sehingga cocok untuk pemakaian berat. Kayu olahan memberi tampilan hangat, tetapi perlu dijauhkan dari tempat lembap.</p></details></div></article><article class="post" id="a3"><img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy"><div class="article-content"><h3>Cara Menata Dokumen Kantor</h3><details><summary>Baca selengkapnya</summary><p>Kelompokkan dokumen berdasarkan jenis, tahun, atau divisi. Beri label yang seragam dan letakkan berkas yang sering dipakai pada bagian yang paling mudah dijangkau.</p></details></div></article><article class="post" id="a4"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy"><div class="article-content"><h3>Manfaat Lemari Arsip untuk Kantor</h3><details><summary>Baca selengkapnya</summary><p>Lemari arsip membuat berkas lebih cepat ditemukan, meja kerja lebih lega, dan dokumen lebih terlindung dari debu maupun akses yang tidak berkepentingan.</p></details></div></article><article class="post" id="a5"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy"><div class="article-content"><h3>Merawat Lemari Arsip agar Awet</h3><details><summary>Baca selengkapnya</summary><p>Bersihkan permukaan dengan kain lembut yang sedikit lembap lalu keringkan. Hindari beban berlebih dan periksa rel laci serta engsel secara berkala.</p></details></div></article><article class="post" id="a6"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy"><div class="article-content"><h3>Filing Cabinet atau Lemari Pintu?</h3><details><summary>Baca selengkapnya</summary><p>Filing cabinet berlaci praktis untuk map gantung yang sering diakses. Lemari berpintu dengan rak lebih sesuai untuk ordner dan dokumen dalam jumlah besar.</p></details></div></article></div></section>`;
     const target=document.getElementById(location.hash.slice(1));
@@ -527,5 +538,3 @@ if(dots && slides.length){
 
 </body>
 </html>
-
-
